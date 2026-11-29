@@ -123,10 +123,8 @@
   cards.forEach(function (c) { io.observe(c); });
 })();
 
-// Why choose us: one row of cards that slides by one card every few seconds, looping forever
-(function () {
-  var root = document.querySelector(".why");
-  if (!root) return;
+// Why choose us and Industries: one row of cards that slides by one card every few seconds, looping forever
+document.querySelectorAll(".why, .industries-home").forEach(function (root) {
   var track = root.querySelector(".why-track");
   var dots = root.querySelectorAll(".why-dots span");
   var total = track.children.length, idx = 0, busy = false, timer = null, MS = 3500;
@@ -162,4 +160,37 @@
   });
   document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else restart(); });
   mark(); restart();
+});
+
+// Our Process and Who we work with: animate in once scrolled into view
+(function () {
+  var secs = document.querySelectorAll(".process, .fit");
+  if (!secs.length) return;
+  if (!("IntersectionObserver" in window)) { secs.forEach(function (s) { s.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.25 });
+  secs.forEach(function (s) { io.observe(s); });
 })();
+
+// Services page: reveal blocks on scroll and light cards under the cursor
+(function () {
+  var els = document.querySelectorAll(".svp-reveal");
+  if (els.length) {
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); }
+    else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+  }
+  document.querySelectorAll(".svp-card").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+})();
+

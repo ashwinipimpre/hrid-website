@@ -120,16 +120,42 @@ def footer():
 </footer>"""
 
 
+MARQUEE = """<div class="marquee" aria-label="Platforms we manage">
+  <div class="marquee-track">
+    <div class="marquee-group"><span>Google Ads</span><span>Meta Ads</span><span>Amazon Ads</span><span>Local Services Ads</span><span>LinkedIn Ads</span><span>YouTube</span><span>Social Media</span><span>Google Business Profile</span><span>GA4 &amp; GTM</span><span>Conversion Tracking</span></div>
+    <div class="marquee-group" aria-hidden="true"><span>Google Ads</span><span>Meta Ads</span><span>Amazon Ads</span><span>Local Services Ads</span><span>LinkedIn Ads</span><span>YouTube</span><span>Social Media</span><span>Google Business Profile</span><span>GA4 &amp; GTM</span><span>Conversion Tracking</span></div>
+  </div>
+</div>"""
+
+
+def place_marquee(body):
+    # The platforms strip sits right under each page's banner (or top of page if it has none)
+    if "{{marquee}}" in body:
+        return body.replace("{{marquee}}", MARQUEE)
+    start = body.find('<div class="page-hero">')
+    if start == -1:
+        return MARQUEE + "\n" + body
+    depth, i = 0, start
+    for t in re.finditer(r"<div\b|</div>", body[start:]):
+        depth += 1 if t.group(0) != "</div>" else -1
+        if depth == 0:
+            i = start + t.end()
+            break
+    return body[:i] + "\n</div>\n" + MARQUEE + '\n<div class="wrap">' + body[i:]
+
+
 def cta_band():
     return """<div class="wrap">
   <div class="cta-band">
     <div>
-      <h2>Find out where your ad budget is leaking.</h2>
-      <p>Get a free audit of your Google, Meta or Amazon ads and your tracking setup. You get a short list of fixes, whether or not you hire us.</p>
+      <h2>Ready to Get More From Your Marketing Budget?</h2>
+      <p>Your ads should bring customers, not just clicks. Let's find what's holding your campaigns back.</p>
     </div>
-    <div class="btns">
-      <a class="btn primary" href="free-audit.html">Get my free audit</a>
-      <a class="btn ghost" href="book-consultation.html">Book a call</a>
+    <div class="cta-side">
+      <div class="btns">
+        <a class="btn primary" href="free-audit.html">Get My Marketing Audit</a>
+        <a class="btn ghost" href="contact.html">Talk to Our Team</a>
+      </div>
     </div>
   </div>
 </div>"""
@@ -171,8 +197,14 @@ def parse(text):
     return meta, body
 
 
+# ElevenLabs voice agent, shown as a floating button at the bottom right of every page.
+VOICE_AGENT = """<elevenlabs-convai agent-id="agent_2801m8k0tvfyfyqs9adyrm86kxgw"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>"""
+
+
 def render(page_name, text, preview):
     meta, body = parse(text)
+    body = place_marquee(body)
     body = body.replace("{{cta}}", cta_band())
     for k, v in SITE.items():
         body = body.replace("{{" + k + "}}", str(v))
@@ -181,7 +213,8 @@ def render(page_name, text, preview):
 {body}
 </main>
 {footer()}
-<script src="assets/main.js" defer></script>"""
+<script src="assets/main.js" defer></script>
+{VOICE_AGENT}"""
     h = head(meta, page_name)
     if page_name == "404" and not preview:
         h = '<base href="/">\n' + h  # so links work from any missing URL

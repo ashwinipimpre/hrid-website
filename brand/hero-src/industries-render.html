@@ -1,0 +1,46 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1920" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=900;
+let seed=777;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#01040b');bg.addColorStop(1,'#061a36');g.fillStyle=bg;g.fillRect(0,0,W,H);
+const r=g.createRadialGradient(W*.72,H*.48,0,W*.72,H*.48,760);r.addColorStop(0,'rgba(15,140,230,.35)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,W,H);
+g.strokeStyle='rgba(80,160,255,.06)';g.lineWidth=1;
+for(let x=0;x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+for(let i=0;i<160;i++){const x=W*.4+rnd()*W*.6,y=rnd()*H,s=rnd()*3+.5;g.fillStyle=`rgba(${rnd()<.5?'31,214,236':'60,140,255'},${rnd()*.5+.1})`;g.beginPath();g.arc(x,y,s,0,7);g.fill();}
+const cx=1380,cy=450;
+const icons=[
+ ['#1fd6ec',['M3 4h2.5l2.2 10.5h10.6L20.5 7H6.3','C9.5 19 1.5','C16.5 19 1.5']],
+ ['#ff9900',['M4 8l8-4 8 4v8l-8 4-8-4z','M4 8l8 4 8-4M12 12v8']],
+ ['#34a853',['M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z']],
+ ['#0f9fe0',['M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z','M12 8v8M8 12h8']],
+ ['#4285f4',['M3 11l9-7 9 7','M5.5 9.5V20h13V9.5','M10 20v-5h4v5']],
+ ['#a78bfa',['M2 9l10-5 10 5-10 5z','M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5']],
+ ['#0a66c2',['M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z','M9 7V5h6v2M3 13h18']],
+ ['#f9ab00',['M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10','M17 21V3c-2 1-3 4-3 8h3']],
+ ['#3ddc97',['M12 4v16M7 20h10M5 8h14','M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z']]];
+const pts=icons.map((ic,i)=>{const a=-Math.PI/2+i*2*Math.PI/icons.length;const rr=(i%2?300:340);return [cx+Math.cos(a)*rr*1.18,cy+Math.sin(a)*rr*.95];});
+// rings
+g.setLineDash([6,10]);g.strokeStyle='rgba(31,214,236,.22)';g.lineWidth=1.5;
+[[400,330],[260,210]].forEach(([a,b])=>{g.beginPath();g.ellipse(cx,cy,a,b,0,0,7);g.stroke();});g.setLineDash([]);
+// lines
+pts.forEach(([x,y],i)=>{const gr=g.createLinearGradient(cx,cy,x,y);gr.addColorStop(0,'rgba(31,214,236,.65)');gr.addColorStop(1,icons[i][0]+'55');g.strokeStyle=gr;g.lineWidth=2;g.shadowColor='#1fd6ec';g.shadowBlur=10;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();
+ const t=.55;g.fillStyle='#bff6ff';g.beginPath();g.arc(cx+(x-cx)*t,cy+(y-cy)*t,3.5,0,7);g.fill();g.shadowBlur=0;});
+// cross links
+g.strokeStyle='rgba(60,140,255,.18)';g.lineWidth=1;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();});
+function rrect(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);}
+function tile(x,y,col,paths,s){const S=s;g.save();g.shadowColor=col;g.shadowBlur=40;rrect(x-S/2,y-S/2,S,S,S*.28);
+ const f=g.createLinearGradient(x-S/2,y-S/2,x+S/2,y+S/2);f.addColorStop(0,col+'66');f.addColorStop(1,'#08111f');g.fillStyle=f;g.fill();g.shadowBlur=0;
+ g.strokeStyle=col;g.lineWidth=2;g.stroke();
+ g.translate(x-S*.3,y-S*.3);g.scale(S*.6/24,S*.6/24);g.strokeStyle='#ffffff';g.lineWidth=1.8;g.lineCap='round';g.lineJoin='round';g.shadowColor=col;g.shadowBlur=8;
+ paths.forEach(p=>{if(p[0]==='C'){const [a,b,rad]=p.slice(1).trim().split(' ').map(Number);g.beginPath();g.arc(a,b,rad,0,7);g.stroke();}else g.stroke(new Path2D(p));});g.restore();}
+pts.forEach(([x,y],i)=>tile(x,y,icons[i][0],icons[i][1],104));
+// hub
+g.save();g.shadowColor='#1fd6ec';g.shadowBlur=60;const hg=g.createRadialGradient(cx,cy,0,cx,cy,95);hg.addColorStop(0,'#12304f');hg.addColorStop(1,'#07111f');g.fillStyle=hg;g.beginPath();g.arc(cx,cy,92,0,7);g.fill();g.restore();
+g.strokeStyle='#1fd6ec';g.lineWidth=3;g.beginPath();g.arc(cx,cy,92,0,7);g.stroke();
+g.save();g.translate(cx-44,cy-44);g.scale(88/24,88/24);g.strokeStyle='#e6fbff';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.shadowColor='#1fd6ec';g.shadowBlur=10;
+g.stroke(new Path2D('M4 18l5-6 4 3 7-8'));g.stroke(new Path2D('M15 7h5v5'));g.restore();
+// left fade for text
+const lf=g.createLinearGradient(0,0,W*.55,0);lf.addColorStop(0,'rgba(1,4,11,.92)');lf.addColorStop(1,'rgba(1,4,11,0)');g.fillStyle=lf;g.fillRect(0,0,W*.55,H);
+document.title='done';
+</script></body></html>
