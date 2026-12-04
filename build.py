@@ -66,7 +66,7 @@ def header(active):
       <ul>
 {items}
       </ul>
-      <a class="btn accent sm" href="free-audit.html">Free Marketing Audit</a>
+      <a class="btn accent sm" href="book-consultation.html">Book a Consultation</a>
     </nav>
   </div>
 </header>"""
@@ -108,7 +108,6 @@ def footer():
           <li><a href="tel:{s['phone_raw']}">{s['phone']}</a></li>
           <li><a href="{s['whatsapp']}" target="_blank" rel="noopener">WhatsApp us</a></li>
           <li><a href="book-consultation.html">Book a Consultation</a></li>
-          <li><a href="free-audit.html">Free Marketing Audit</a></li>
         </ul>
       </div>
     </div>
@@ -153,7 +152,7 @@ def cta_band():
     </div>
     <div class="cta-side">
       <div class="btns">
-        <a class="btn primary" href="free-audit.html">Get My Marketing Audit</a>
+        <a class="btn primary" href="book-consultation.html">Book a Consultation</a>
         <a class="btn ghost" href="contact.html">Talk to Our Team</a>
       </div>
     </div>
@@ -246,7 +245,7 @@ def main():
     if not preview:
         urls = "\n".join(
             f"  <url><loc>{DOMAIN}/{'' if n == 'index' else n + '.html'}</loc></url>"
-            for n in names if n != "404")
+            for n in names if n not in ("404", "free-audit"))
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n")
