@@ -903,3 +903,25 @@ section.about-intro { padding-block: 40px 20px; }
 .process::before { background: linear-gradient(180deg, rgba(28,62,110,.62) 0%, rgba(28,62,110,.4) 45%, rgba(28,62,110,.62) 100%), radial-gradient(60% 70% at 50% 40%, rgba(10,111,208,.12), transparent 70%); }
 /* Lighter cyan for coloured headline words on the now-lighter photo sections, so they stay readable */
 .slide:not(.indp-banner .slide) .slide-title em, .process h2 em, .stats-band h2 em { background: linear-gradient(100deg, #8fe6ff 0%, #5fd8f2 55%, #2fd0ea 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 8px rgba(8,22,44,.4)); }
+
+/* Round 6 (2026-12-06): every photo banner in the light Industries style: bright photo, soft white wash on the text side, dark headline */
+.hero-slider .slide, .page-banner .slide, .page-banner:not(.indp-banner) .slide { --ink: #0b1424; --muted: #3c4d63; color: var(--ink); background: #eef6fc; }
+.hero-slider .slide-bg, .page-banner:not(.indp-banner) .slide-bg { filter: brightness(1.32) saturate(1.05); }
+.hero-slider .slide-bg::after, .page-banner .slide-bg::after, .page-banner:not(.indp-banner) .slide-bg::after, .page-banner[aria-labelledby="svp-title"] .slide-bg::after { mix-blend-mode: normal; background: linear-gradient(90deg, rgba(240,247,253,.9) 0%, rgba(240,247,253,.72) 34%, rgba(240,247,253,.25) 55%, rgba(240,247,253,0) 72%); }
+@media (min-width: 861px) and (max-width: 1280px) { .hero-slider .slide-bg::after, .page-banner .slide-bg::after, .page-banner:not(.indp-banner) .slide-bg::after, .page-banner[aria-labelledby="svp-title"] .slide-bg::after { background: linear-gradient(90deg, rgba(240,247,253,.95) 0%, rgba(240,247,253,.82) 40%, rgba(240,247,253,.2) 62%, rgba(240,247,253,0) 75%); } }
+@media (max-width: 860px) {
+  .hero-slider .slide-bg::after, .page-banner .slide-bg::after, .page-banner:not(.indp-banner) .slide-bg::after, .page-banner[aria-labelledby="svp-title"] .slide-bg::after { background: linear-gradient(180deg, rgba(238,246,252,0) 0%, rgba(238,246,252,0) 55%, rgba(238,246,252,.9) 85%, #eef6fc 100%); }
+}
+.hero-slider .slide-title, .page-banner .slide-title, .page-banner:not(.indp-banner) .slide-title { color: #0b1424; text-shadow: none; }
+.hero-slider .slide-title em, .page-banner .slide-title em, .page-banner:not(.indp-banner) .slide-title em, .slide:not(.indp-banner .slide) .slide-title em { background: linear-gradient(100deg, #0a5fc4 0%, #0a8fd0 60%, #10b4d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: none; text-shadow: none; }
+.hero-slider .slide .lede { color: #3c4d63; text-shadow: none; }
+.hero-slider .btn.ghost, .page-banner .btn.ghost { color: #0b1424; border-color: rgba(11,20,36,.35); }
+.hero-slider .btn.ghost:hover, .page-banner .btn.ghost:hover { color: #0a6fd0; border-color: #0a6fd0; }
+.slider-arrow, .slider-pause { background: rgba(255,255,255,.75); color: #0b1424; border-color: rgba(11,20,36,.2); }
+.slider-dots button { background: rgba(11,20,36,.18); }
+/* Track Record and Process: lighter again */
+.stats-band-bg, .process-bg { filter: brightness(1.4) saturate(1.05); }
+.stats-band::before { background: linear-gradient(180deg, rgba(28,62,110,.36) 0%, rgba(28,62,110,.12) 50%, rgba(28,62,110,.4) 100%); }
+.stat-card { background: rgba(22,52,96,.42); }
+.process::before { background: linear-gradient(180deg, rgba(28,62,110,.55) 0%, rgba(28,62,110,.34) 45%, rgba(28,62,110,.55) 100%); }
+.about-photo img, .faq-help img, .indp-img img { filter: brightness(1.2) saturate(1.05); }

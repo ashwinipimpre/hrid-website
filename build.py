@@ -37,7 +37,7 @@ SHOW_DRAFT_BAR = True
 NAV = [
     ("services", "services.html", "Services"),
     ("industries", "industries.html", "Industries"),
-    ("case-studies", "case-studies.html", "Case Studies"),
+    # ("case-studies", "case-studies.html", "Case Studies"),  # hidden for now (Ashwini, 2026-12-06)
     ("pricing", "pricing.html", "Pricing"),
     ("about", "about.html", "About"),
     ("blog", "blog.html", "Blog"),
@@ -85,7 +85,6 @@ def footer():
         <h4>Company</h4>
         <ul>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Client Reviews</a></li>
           <li><a href="blog.html">Blog &amp; Resources</a></li>
         </ul>
@@ -196,11 +195,6 @@ def parse(text):
     return meta, body
 
 
-# ElevenLabs voice agent, shown as a floating button at the bottom right of every page.
-VOICE_AGENT = """<elevenlabs-convai agent-id="agent_2801m8k0tvfyfyqs9adyrm86kxgw"></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>"""
-
-
 def render(page_name, text, preview):
     meta, body = parse(text)
     body = place_marquee(body)
@@ -212,8 +206,7 @@ def render(page_name, text, preview):
 {body}
 </main>
 {footer()}
-<script src="assets/main.js" defer></script>
-{VOICE_AGENT}"""
+<script src="assets/main.js" defer></script>"""
     h = head(meta, page_name)
     if page_name == "404" and not preview:
         h = '<base href="/">\n' + h  # so links work from any missing URL
@@ -245,7 +238,7 @@ def main():
     if not preview:
         urls = "\n".join(
             f"  <url><loc>{DOMAIN}/{'' if n == 'index' else n + '.html'}</loc></url>"
-            for n in names if n not in ("404", "free-audit"))
+            for n in names if n not in ("404", "free-audit", "case-studies"))
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n")
