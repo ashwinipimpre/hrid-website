@@ -194,3 +194,32 @@ document.querySelectorAll(".why, .industries-home").forEach(function (root) {
   });
 })();
 
+
+/* WhatsApp links: open the WhatsApp app directly instead of the wa.me page.
+   Phones go straight to the app. Computers try the WhatsApp desktop app and
+   fall back to WhatsApp Web if the app doesn't open. */
+(function () {
+  var links = document.querySelectorAll('a[href*="wa.me/"]');
+  if (!links.length) return;
+  var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var m = a.getAttribute("href").match(/wa\.me\/(\d+)/);
+      if (!m) return;
+      e.preventDefault();
+      var phone = m[1];
+      var app = "whatsapp://send?phone=" + phone;
+      if (mobile) { window.location.href = app; return; }
+      var left = false;
+      var onBlur = function () { left = true; };
+      window.addEventListener("blur", onBlur);
+      document.addEventListener("visibilitychange", onBlur);
+      window.location.href = app;
+      setTimeout(function () {
+        window.removeEventListener("blur", onBlur);
+        document.removeEventListener("visibilitychange", onBlur);
+        if (!left) window.open("https://web.whatsapp.com/send?phone=" + phone, "_blank", "noopener");
+      }, 1200);
+    });
+  });
+})();

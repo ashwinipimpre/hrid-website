@@ -929,3 +929,16 @@ section.about-intro { padding-block: 40px 20px; }
 /* Founder photo (About page) */
 .ab-photo { margin: 0; width: clamp(260px, 36vw, 440px); max-width: 100%; border-radius: 28px; padding: 3px; background: var(--grad); box-shadow: 0 26px 60px -30px rgba(10,143,208,.55); }
 .ab-photo img { display: block; width: 100%; height: auto; border-radius: 25px; }
+
+/* ---- WhatsApp floating button + footer social icons (2026-12-07) ---- */
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.22); transition: transform .2s ease, box-shadow .2s ease; }
+.wa-float svg { width: 32px; height: 32px; }
+.wa-float:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 12px 28px rgba(0,0,0,.28); color: #fff; }
+.wa-float:focus-visible { outline: 3px solid #1fd6ec; outline-offset: 3px; }
+@media (max-width: 640px) { .wa-float { right: 14px; bottom: 14px; width: 52px; height: 52px; } .wa-float svg { width: 28px; height: 28px; } }
+@media print { .wa-float { display: none; } }
+.foot-social { display: flex; gap: 10px; margin-top: 18px; }
+.foot .foot-social a { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.foot .foot-social a:hover { color: #0b1424; background: var(--accent); border-color: var(--accent); }
+.foot-social svg { width: 18px; height: 18px; }
+.site-footer { padding-bottom: 96px; }
