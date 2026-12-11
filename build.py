@@ -40,6 +40,51 @@ ASSET_V = hashlib.md5(b"".join((ROOT / "site" / "assets" / n).read_bytes() for n
 
 SHOW_DRAFT_BAR = True
 
+# Google Tag Manager container. GA4 and Google Ads tags are set up inside
+# Tag Manager (tagmanager.google.com), not here. Leave empty to leave it out.
+GTM_ID = "GTM-K25BXNK5"
+# GA4 Measurement ID, loaded directly with gtag.js so Analytics works without
+# extra setup in Tag Manager. Do NOT also add a GA4 tag in Tag Manager
+# (visits would be counted twice).
+GA_ID = "G-ZJ167RF78L"
+
+
+def ga_head():
+    if not GA_ID:
+        return ""
+    return f"""<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', '{GA_ID}');
+</script>
+"""
+
+
+def gtm_head():
+    if not GTM_ID:
+        return ""
+    return f"""<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+<!-- End Google Tag Manager -->
+"""
+
+
+def gtm_body():
+    if not GTM_ID:
+        return ""
+    return f"""<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+"""
+
 NAV = [
     ("services", "services.html", "Services"),
     ("industries", "industries.html", "Industries"),
@@ -227,6 +272,8 @@ def render(page_name, text, preview):
 {whatsapp_button() if page_name != "404" else ""}
 <script src="assets/main.js?v={ASSET_V}" defer></script>"""
     h = head(meta, page_name)
+    if not preview:
+        h = gtm_head() + ga_head() + h
     if page_name == "404" and not preview:
         h = '<base href="/">\n' + h  # so links work from any missing URL
     if preview and page_name == "index":
@@ -240,7 +287,7 @@ def render(page_name, text, preview):
 {h}
 </head>
 <body>
-{inner}
+{"" if preview else gtm_body()}{inner}
 </body>
 </html>
 """

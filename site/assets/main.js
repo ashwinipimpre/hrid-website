@@ -33,6 +33,10 @@
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           form.reset();
+          var formName = form.getAttribute("name");
+          if (window.gtag) gtag("event", "generate_lead", { form_name: formName });
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "form_submitted", form_name: formName });
           say(form.dataset.success || "Thanks! We will get back to you within one working day.", true);
         })
         .catch(function () {
