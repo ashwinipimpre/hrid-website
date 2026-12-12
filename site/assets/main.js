@@ -23,7 +23,10 @@
         status.textContent = msg;
         status.className = "form-status " + (ok ? "ok" : "err");
       };
+      var thanks = form.dataset.thanks;
       if (!live) {
+        // Preview: nothing is sent, but show the thank-you page so it can be reviewed.
+        if (thanks) { window.location.href = thanks; return; }
         say("Preview only: this form starts sending once the site is live on hriddigitalgroup.com.", true);
         return;
       }
@@ -37,6 +40,11 @@
           if (window.gtag) gtag("event", "generate_lead", { form_name: formName });
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: "form_submitted", form_name: formName });
+          if (thanks) {
+            // Short pause so the analytics events above are sent before leaving the page.
+            setTimeout(function () { window.location.href = thanks; }, 400);
+            return;
+          }
           say(form.dataset.success || "Thanks! We will get back to you within one working day.", true);
         })
         .catch(function () {
